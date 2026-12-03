@@ -13,7 +13,9 @@
     <h1 class="miganie">YOU HAVE BEEN HACKED</h1>
 
     <p class="ip-container">
-        Your IP address: <span id="ip"></span>
+        <span id="row4">IPv4: <span id="ip"></span></span>
+        <br>
+        <span id="row6">IPv6: <span id="ip6"></span></span>
     </p>
 
 	<p id="nu" class="countdown-title">Your data will be deleted in:</p>
@@ -21,14 +23,20 @@
 
 
     <script>
-        fetch("https://api.ipify.org?format=json")
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById("ip").textContent = data.ip;
-            })
-            .catch(() => {
-                document.getElementById("ip").textContent = "";
-            });
+        function loadIp(url, spanId, rowId) {
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById(spanId).textContent = data.ip;
+                })
+                .catch(() => {
+                    // brak takiego adresu (np. brak IPv6) - ukryj wiersz
+                    document.getElementById(rowId).style.display = "none";
+                });
+        }
+
+        loadIp("https://api.ipify.org?format=json", "ip", "row4");   // IPv4
+        loadIp("https://api6.ipify.org?format=json", "ip6", "row6"); // IPv6
     </script>
 	<script>
     let time = 1.5 * 60 * 60;
