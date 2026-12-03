@@ -1,0 +1,80 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: black;
+}
+
+/* Migający napis */
+.miganie {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: red;
+    font-size: 70px;
+    text-align: center;
+    width: 100%;
+    animation: blink 0.5s infinite;
+}
+
+/* Animacja migania */
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+/* Tekst Twój adres IP */
+.ip-container {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 30px;
+}
+
+/* Sam adres IP */
+#ip {
+    color: red;
+    font-size: 40px;
+}
+
+.ip-container {
+    color: red;
+}
+
+.countdown-title {
+    position: absolute;
+    top: 39%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: red;
+    font-size: 25px;
+    text-align: center;
+    width: 100%;
+}
+
+#countdown {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: red;
+    font-size: 80px;
+    text-align: center;
+    font-family: monospace;
+}
+

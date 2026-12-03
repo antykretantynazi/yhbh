@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You have been hacked</title>
+</head>
+
+<body>
+
+    <h1 class="miganie">YOU HAVE BEEN HACKED</h1>
+
+    <p class="ip-container">
+        Your IP address: <span id="ip"></span>
+    </p>
+
+	<p id="nu" class="countdown-title">Your data will be deleted in:</p>
+        <p id="countdown"></p>
+
+
+    <script>
+        fetch("https://api.ipify.org?format=json")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("ip").textContent = data.ip;
+            })
+            .catch(() => {
+                document.getElementById("ip").textContent = "";
+            });
+    </script>
+	<script>
+    let time = 1.5 * 60 * 60;
+
+    function updateCountdown() {
+        let hours = Math.floor(time / 3600);
+        let minutes = Math.floor((time % 3600) / 60);
+        let seconds = time % 60;
+
+        document.getElementById("countdown").textContent =
+            String(hours).padStart(2, "0") + ":" +
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (time > 0) {
+            time--;
+        }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
