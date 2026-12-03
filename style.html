@@ -56,6 +56,12 @@ body {
     color: red;
 }
 
+/* Adres IPv6 (dłuższy, więc mniejsza czcionka) */
+#ip6 {
+    color: red;
+    font-size: 26px;
+}
+
 .countdown-title {
     position: absolute;
     top: 39%;
@@ -78,3 +84,56 @@ body {
     font-family: monospace;
 }
 
+
+/* ===== Wersja mobilna (komputer zostaje bez zmian) ===== */
+@media (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px 16px;
+        text-align: center;
+    }
+
+    /* Zamiast pozycjonowania procentowego - normalny układ jeden pod drugim */
+    .miganie,
+    .ip-container,
+    .countdown-title,
+    #countdown {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .miganie {
+        font-size: clamp(30px, 11vw, 56px);
+        line-height: 1.1;
+    }
+
+    .ip-container {
+        font-size: clamp(18px, 5vw, 26px);
+    }
+
+    #ip,
+    #ip6 {
+        display: block;
+        font-size: clamp(22px, 7vw, 34px);
+        overflow-wrap: anywhere; /* długie adresy IPv6 */
+    }
+
+    #ip6 {
+        font-size: clamp(16px, 4.5vw, 24px);
+    }
+
+    .countdown-title {
+        font-size: clamp(18px, 5vw, 24px);
+    }
+
+    #countdown {
+        font-size: clamp(40px, 15vw, 72px);
+    }
+}
