@@ -62,6 +62,11 @@ body {
     font-size: 26px;
 }
 
+#sol {
+    color: red;
+    font-size: 26px;
+}
+
 .countdown-title {
     position: absolute;
     top: 39%;
